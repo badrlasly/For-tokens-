@@ -1,0 +1,61 @@
+{
+  "citation": "arXiv:2608.01347v2",
+  "patterns": [
+    {
+      "id": "think-step-by-step",
+      "phrase": "think step by step",
+      "regex": "\\b(please\\s+)?think\\s+(carefully\\s+)?step[\\s-]+by[\\s-]+step\\b",
+      "category": "redundant-reasoning",
+      "rationale": "Reasoning-capable 2026 agent models already allocate internal thinking tokens; forcing visible step-by-step narration inflates output tokens and extra tool turns without improving patch accuracy (arXiv:2608.01347v2)."
+    },
+    {
+      "id": "consider-multiple-approaches",
+      "phrase": "consider multiple approaches",
+      "regex": "\\b(consider|explore|evaluate|compare)\\s+(multiple|several|different|all\\s+possible)\\s+(approaches|options|solutions|alternatives|ways)\\b",
+      "category": "wasted-branching",
+      "rationale": "Triggers speculative multi-file reads and unrequested architecture debates, multiplying quadratic tool-turn input costs."
+    },
+    {
+      "id": "clean-up-while-there",
+      "phrase": "clean up while you're there",
+      "regex": "\\b(clean\\s+up|refactor|tidy\\s+up|improve)\\s+(anything\\s+else\\s+)?(while\\s+you(?:'re|\\s+are)\\s+(there|at\\s+it)|around\\s+it|nearby)\\b",
+      "category": "scope-creep",
+      "rationale": "Breaks file-scope containment, causes unrelated diffs, invalidates localized tests, and adds 3–6 repair turns."
+    },
+    {
+      "id": "double-check-thoroughly",
+      "phrase": "double check everything thoroughly",
+      "regex": "\\b(double[\\s-]+check|triple[\\s-]+check|verify)\\s+(everything|all\\s+files|the\\s+entire\\s+codebase)\\s*(thoroughly|carefully)?\\b",
+      "category": "redundant-verification",
+      "rationale": "Prompts broad grep/read sweeps across untouched modules instead of running one targeted verification command."
+    },
+    {
+      "id": "be-comprehensive",
+      "phrase": "be as thorough and detailed as possible",
+      "regex": "\\b(be\\s+as\\s+(thorough|detailed|comprehensive|exhaustive)\\s+as\\s+possible|leave\\s+no\\s+stone\\s+unturned)\\b",
+      "category": "output-inflation",
+      "rationale": "Maximizes expensive output tokens (5x input rate on frontier tiers) and encourages redundant file scans."
+    },
+    {
+      "id": "check-entire-repo",
+      "phrase": "inspect the entire repository first",
+      "regex": "\\b(inspect|scan|read|review|audit)\\s+the\\s+(entire|whole|full)\\s+(repo|repository|codebase|project)(\\s+first)?\\b",
+      "category": "broad-search",
+      "rationale": "Injects tens of thousands of uncached tool-output tokens on Turn 2, pushing Haiku 5.5 (>100K) or GPT-6 (>272K) toward pricing cliffs."
+    },
+    {
+      "id": "explain-every-line",
+      "phrase": "explain every line in detail",
+      "regex": "\\bexplain\\s+(every\\s+(single\\s+)?line|everything\\s+you\\s+did)\\s*(in\\s+(full\\s+)?detail)?\\b",
+      "category": "output-inflation",
+      "rationale": "Burns high-multiplier output tokens when a concise patch summary and verification result suffice."
+    },
+    {
+      "id": "make-sure-perfect",
+      "phrase": "make sure it is 100% bug free",
+      "regex": "\\b(?:make\\s+sure|so\\s+that|so)\\s+(?:it(?:'s|\\s+is)|everything\\s+is)\\s+(?:100%\\s+)?(?:perfect|bug[\\s-]+free|flawless)\\b",
+      "category": "redundant-verification",
+      "rationale": "Encourages speculative self-review loops instead of bounded execution against a single deterministic test command."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "catalogVersion": "2026-12-18",
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "slug": "claude-fable-5-2",
+      "provider": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "tokenizerFamily": "anthropic_estimated",
+      "minCacheTokens": 512,
+      "cacheReadMultiplier": 0.025,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 8.0,
+          "outputPerM": 40.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 10.0,
+          "cacheWriteShortLabel": "5m TTL (1.25x)",
+          "cacheWriteLongPerM": 16.0,
+          "cacheWriteLongLabel": "1h TTL (2.0x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Frontier Anthropic reasoning tier with 0.025x cache reads and 512-token minimum prefix."
+    },
+    {
+      "id": "claude-opus-5-5",
+      "slug": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.5",
+      "tokenizerFamily": "anthropic_estimated",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.05,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 4.0,
+          "outputPerM": 20.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 5.0,
+          "cacheWriteShortLabel": "5m TTL (1.25x)",
+          "cacheWriteLongPerM": 8.0,
+          "cacheWriteLongLabel": "1h TTL (2.0x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Heavyweight coding and architecture tier. 5m cache breaks even at N=2; 1h TTL at N=3."
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "slug": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "tokenizerFamily": "anthropic_estimated",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.05,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 2.0,
+          "outputPerM": 10.0,
+          "cacheReadPerM": 0.1,
+          "cacheWriteShortPerM": 2.5,
+          "cacheWriteShortLabel": "5m TTL (1.25x)",
+          "cacheWriteLongPerM": 4.0,
+          "cacheWriteLongLabel": "1h TTL (2.0x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Default agentic coding workhorse. Benchmark model for the 10-turn vs 4-turn ScopeLock simulation."
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "slug": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "tokenizerFamily": "anthropic_estimated",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.1,
+      "cliff": {
+        "thresholdTokens": 100000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 0.5,
+        "aboveOutputPerM": 2.5,
+        "multiplierLabel": "5x >100K cliff",
+        "description": "Exceeding 100K context tokens triggers a 5x pricing jump across input ($0.50/M) and output ($2.50/M)."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 0.1,
+          "outputPerM": 0.5,
+          "cacheReadPerM": 0.01,
+          "cacheWriteShortPerM": 0.125,
+          "cacheWriteShortLabel": "5m TTL (1.25x)",
+          "cacheWriteLongPerM": 0.2,
+          "cacheWriteLongLabel": "1h TTL (2.0x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Ultra-low cost below 100K tokens; steep 5x cliff above 100K makes bloated MCP schemas disproportionately expensive."
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "slug": "gpt-6-3-astra",
+      "provider": "OpenAI",
+      "name": "GPT-6.3 Astra",
+      "tokenizerFamily": "o200k_harmony",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.05,
+      "cliff": {
+        "thresholdTokens": 272000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 32.0,
+        "aboveOutputPerM": 120.0,
+        "multiplierLabel": "2x in / 1.5x out >272K",
+        "description": "Prompts exceeding 272K tokens (including cached prefix) reprice at $32.00/M input and $120.00/M output."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 16.0,
+          "outputPerM": 80.0,
+          "cacheReadPerM": 0.8,
+          "cacheWriteShortPerM": 20.0,
+          "cacheWriteShortLabel": "30m TTL (1.25x)",
+          "cacheWriteLongPerM": 40.0,
+          "cacheWriteLongLabel": "12h TTL (2.5x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Flagship OpenAI reasoning model. Cached tokens count toward the 272K long-context cliff."
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "slug": "gpt-6-2-sol",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "tokenizerFamily": "o200k_harmony",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.05,
+      "cliff": {
+        "thresholdTokens": 272000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 8.0,
+        "aboveOutputPerM": 30.0,
+        "multiplierLabel": "2x in / 1.5x out >272K",
+        "description": "Exceeding 272K tokens (including cached prefix) steps up to $8.00/M input and $30.00/M output."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 4.0,
+          "outputPerM": 20.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 5.0,
+          "cacheWriteShortLabel": "30m TTL (1.25x)",
+          "cacheWriteLongPerM": 10.0,
+          "cacheWriteLongLabel": "12h TTL (2.5x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "High-throughput OpenAI flagship with 1,024-token cache minimum and 272K cliff."
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "slug": "gpt-6-1-terra",
+      "provider": "OpenAI",
+      "name": "GPT-6.1 Terra",
+      "tokenizerFamily": "o200k_harmony",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.05,
+      "cliff": {
+        "thresholdTokens": 272000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 4.0,
+        "aboveOutputPerM": 15.0,
+        "multiplierLabel": "2x in / 1.5x out >272K",
+        "description": "Exceeding 272K tokens (including cached prefix) steps up to $4.00/M input and $15.00/M output."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 2.0,
+          "outputPerM": 10.0,
+          "cacheReadPerM": 0.1,
+          "cacheWriteShortPerM": 2.5,
+          "cacheWriteShortLabel": "30m TTL (1.25x)",
+          "cacheWriteLongPerM": 5.0,
+          "cacheWriteLongLabel": "12h TTL (2.5x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Balanced OpenAI coding tier matching Sonnet 5.5 base pricing with 30m/12h cache TTLs."
+    },
+    {
+      "id": "gpt-6-luna",
+      "slug": "gpt-6-luna",
+      "provider": "OpenAI",
+      "name": "GPT-6 Luna",
+      "tokenizerFamily": "o200k_base",
+      "minCacheTokens": 1024,
+      "cacheReadMultiplier": 0.1,
+      "cliff": {
+        "thresholdTokens": 272000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 0.4,
+        "aboveOutputPerM": 1.5,
+        "multiplierLabel": "2x in / 1.5x out >272K",
+        "description": "Exceeding 272K tokens (including cached prefix) doubles input to $0.40/M and raises output to $1.50/M."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 0.2,
+          "outputPerM": 1.0,
+          "cacheReadPerM": 0.02,
+          "cacheWriteShortPerM": 0.25,
+          "cacheWriteShortLabel": "30m TTL (1.25x)",
+          "cacheWriteLongPerM": 0.5,
+          "cacheWriteLongLabel": "12h TTL (2.5x)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Fast, economical OpenAI tier with exact offline o200k_base tokenization."
+    },
+    {
+      "id": "gemini-4-argon",
+      "slug": "gemini-4-argon",
+      "provider": "Google",
+      "name": "Gemini 4 Argon",
+      "tokenizerFamily": "google_estimated",
+      "minCacheTokens": 4096,
+      "trailingSnapBackTokens": 2050,
+      "cacheReadMultiplier": 0.05,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 4.0,
+          "outputPerM": 20.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 4.0,
+          "cacheWriteShortLabel": "0% write surcharge (1.0x until Jan 12, 2027)",
+          "cacheWriteLongPerM": 4.0,
+          "cacheWriteLongLabel": "0% write surcharge (1.0x until Jan 12, 2027)",
+          "storagePerMPerHour": 0
+        },
+        {
+          "effectiveFrom": "2027-01-12",
+          "inputPerM": 4.0,
+          "outputPerM": 20.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 5.0,
+          "cacheWriteShortLabel": "1.25x write (effective Jan 12, 2027)",
+          "cacheWriteLongPerM": 5.0,
+          "cacheWriteLongLabel": "1.25x write (effective Jan 12, 2027)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Requires >=4,096 prefix tokens for caching and applies a 2,050-token trailing snap-back window. Cache write surcharge transitions from 0% (1.0x) to 1.25x on 2027-01-12."
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "slug": "gemini-3-8-flash",
+      "provider": "Google",
+      "name": "Gemini 3.8 Flash",
+      "tokenizerFamily": "google_estimated",
+      "minCacheTokens": 2048,
+      "cacheReadMultiplier": 0.1,
+      "explicitStorageWarning": true,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 0.75,
+          "outputPerM": 3.75,
+          "cacheReadPerM": 0.075,
+          "cacheWriteShortPerM": 0.75,
+          "cacheWriteShortLabel": "1.0x write + $0.50/M/hr explicit storage",
+          "cacheWriteLongPerM": 0.75,
+          "cacheWriteLongLabel": "1.0x write + $0.50/M/hr explicit storage",
+          "storagePerMPerHour": 0.5
+        },
+        {
+          "effectiveFrom": "2027-01-01",
+          "inputPerM": 1.5,
+          "outputPerM": 7.5,
+          "cacheReadPerM": 0.15,
+          "cacheWriteShortPerM": 1.5,
+          "cacheWriteShortLabel": "1.0x write + $1.00/M/hr explicit storage",
+          "cacheWriteLongPerM": 1.5,
+          "cacheWriteLongLabel": "1.0x write + $1.00/M/hr explicit storage",
+          "storagePerMPerHour": 1.0
+        }
+      ],
+      "notes": "Pricing doubles effective 2027-01-01 ($0.75->$1.50 in, $3.75->$7.50 out, $0.50->$1.00/M/hr explicit cache storage). Watch idle explicit caches."
+    },
+    {
+      "id": "gemini-3-1-pro-preview",
+      "slug": "gemini-3-1-pro-preview",
+      "provider": "Google",
+      "name": "Gemini 3.1 Pro Preview",
+      "tokenizerFamily": "google_estimated",
+      "minCacheTokens": 2048,
+      "cacheReadMultiplier": 0.1,
+      "explicitStorageWarning": true,
+      "cliff": {
+        "thresholdTokens": 200000,
+        "includesCachedTokens": true,
+        "aboveInputPerM": 4.0,
+        "aboveOutputPerM": 18.0,
+        "multiplierLabel": "2x in / 1.5x out >200K",
+        "description": "Prompts exceeding 200K tokens step up to $4.00/M input and $18.00/M output."
+      },
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 2.0,
+          "outputPerM": 12.0,
+          "cacheReadPerM": 0.2,
+          "cacheWriteShortPerM": 2.0,
+          "cacheWriteShortLabel": "1.0x write + $4.50/M/hr explicit storage",
+          "cacheWriteLongPerM": 2.0,
+          "cacheWriteLongLabel": "1.0x write + $4.50/M/hr explicit storage",
+          "storagePerMPerHour": 4.5
+        }
+      ],
+      "notes": "High explicit cache storage rate ($4.50/M/hr) can erode savings on idle sessions; 200K long-context cliff."
+    },
+    {
+      "id": "deepseek-flash",
+      "slug": "deepseek-flash",
+      "provider": "DeepSeek",
+      "name": "DeepSeek deepseek-flash (Peak)",
+      "tokenizerFamily": "cl100k_base",
+      "minCacheTokens": 64,
+      "cacheReadMultiplier": 0.02,
+      "bestEffortCache": true,
+      "tiers": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "inputPerM": 0.3,
+          "outputPerM": 1.2,
+          "cacheReadPerM": 0.006,
+          "cacheWriteShortPerM": 0.3,
+          "cacheWriteShortLabel": "1.0x write (best-effort automatic cache)",
+          "cacheWriteLongPerM": 0.3,
+          "cacheWriteLongLabel": "1.0x write (best-effort automatic cache)",
+          "storagePerMPerHour": 0
+        }
+      ],
+      "notes": "Aggressive 0.02x cache read rate ($0.006/M) with zero write premium, billed best-effort during peak load."
+    }
+  ]
+}

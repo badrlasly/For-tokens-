@@ -1,0 +1,8 @@
+{
+  "name": "ScopeLock",
+  "description": "Open-source, client-side Context & Loop Control Workbench for LLM tokenization, IDE rules auditing, lossless payload cleaning, and KV-cache loop cost simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://scopelock.dev/</loc></url>
+  <url><loc>https://scopelock.dev/rules/cursor</loc></url>
+  <url><loc>https://scopelock.dev/rules/google-antigravity</loc></url>
+  <url><loc>https://scopelock.dev/rules/claude-code</loc></url>
+  <url><loc>https://scopelock.dev/rules/devin-desktop</loc></url>
+  <url><loc>https://scopelock.dev/cost/claude-sonnet-5-5</loc></url>
+  <url><loc>https://scopelock.dev/cost/claude-haiku-5-5</loc></url>
+  <url><loc>https://scopelock.dev/cost/gpt-6-1-terra</loc></url>
+  <url><loc>https://scopelock.dev/cost/gemini-4-argon</loc></url>
+  <url><loc>https://scopelock.dev/cost/gemini-3-8-flash</loc></url>
+  <url><loc>https://scopelock.dev/guides/arabic-nfd-token-tax</loc></url>
+  <url><loc>https://scopelock.dev/guides/mcp-deferred-loading</loc></url>
+  <url><loc>https://scopelock.dev/guides/json-minification-uuid-aliasing</loc></url>
+</urlset>

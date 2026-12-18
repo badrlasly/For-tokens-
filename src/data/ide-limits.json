@@ -1,0 +1,64 @@
+{
+  "ides": [
+    {
+      "id": "google-antigravity",
+      "name": "Google Antigravity",
+      "rulesFiles": ["GEMINI.md", "AGENTS.md", ".antigravity/rules.md"],
+      "maxTokens": 20000,
+      "warnTokens": 15000,
+      "maxCharsWorkspace": null,
+      "maxCharsGlobal": null,
+      "recommendedAlwaysApplyWords": 300,
+      "mcpDeferralNote": "Keep static system + core rules >= 4,096 tokens when targeting Gemini 4 Argon so implicit prefix caching remains active.",
+      "summary": "Enforces a 20,000-token context budget ceiling for always-loaded rules and workspace instructions."
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "rulesFiles": [".cursor/rules/*.mdc", ".cursorrules", "AGENTS.md"],
+      "maxTokens": null,
+      "warnTokens": 4000,
+      "maxCharsWorkspace": null,
+      "maxCharsGlobal": null,
+      "recommendedAlwaysApplyWords": 200,
+      "mcpDeferralNote": "Split large alwaysApply: true rules into glob-scoped .mdc files so unrelated directories do not pay the Turn-1 prefix tax.",
+      "summary": "Always-apply rules should stay under 200 words; move stack-specific guidance into glob-scoped .mdc rules."
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "rulesFiles": ["CLAUDE.md", "AGENTS.md", ".claude/settings.json"],
+      "maxTokens": null,
+      "warnTokens": 6000,
+      "maxCharsWorkspace": null,
+      "maxCharsGlobal": null,
+      "recommendedAlwaysApplyWords": 350,
+      "mcpDeferralNote": "Enable MCP Tool Search / deferred loading when >=10 tools or >10K schema tokens are mounted; keep CLAUDE.md static to preserve 5m/1h prompt cache.",
+      "summary": "Loads CLAUDE.md and mounted MCP schemas into the Turn-1 prefix; Claude 4.7+/5.x tokenizers emit ~30% more tokens than legacy releases."
+    },
+    {
+      "id": "devin-desktop",
+      "name": "Windsurf / Devin Desktop",
+      "rulesFiles": [".windsurfrules", ".devin/rules.md", "AGENTS.md"],
+      "maxTokens": null,
+      "warnTokens": 3000,
+      "maxCharsWorkspace": 12000,
+      "maxCharsGlobal": 6000,
+      "recommendedAlwaysApplyWords": 250,
+      "mcpDeferralNote": "Workspace rules truncate past 12,000 characters and global rules truncate past 6,000 characters.",
+      "summary": "Hard character ceilings: 12,000 chars for workspace rules and 6,000 chars for global user rules."
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "rulesFiles": [".github/copilot-instructions.md", "AGENTS.md"],
+      "maxTokens": null,
+      "warnTokens": 4000,
+      "maxCharsWorkspace": 16000,
+      "maxCharsGlobal": null,
+      "recommendedAlwaysApplyWords": 250,
+      "mcpDeferralNote": "Use path-specific *.instructions.md files instead of packing monorepo conventions into a single global file.",
+      "summary": "Prefer concise repository-wide instructions paired with path-scoped *.instructions.md rules."
+    }
+  ]
+}

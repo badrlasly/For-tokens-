@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScopeLock — Context & Loop Control Workbench</title>
+    <meta
+      name="description"
+      content="Open-source, 100% client-side developer workbench for scope-locking agent loops, auditing IDE rules and MCP token taxes, lossless payload cleaning, and simulating KV-cache economics."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ScopeLock" />
+    <meta property="og:title" content="ScopeLock — Context & Loop Control Workbench" />
+    <meta
+      property="og:description"
+      content="Lock the loop, keep the cache. Client-side workbench for LLM tokenization, IDE rules auditing, lossless JSON/UUID/NFC cleaning, and quadratic KV-cache cost simulation."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ScopeLock — Context & Loop Control Workbench" />
+    <meta
+      name="twitter:description"
+      content="Lock the loop, keep the cache. 100% client-side workbench grounded in late-2026 tokenization and KV-cache economics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ScopeLock",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://scopelock.dev",
+        "description": "100% client-side Context & Loop Control Workbench for scope-locking AI coding prompts, auditing IDE rules and MCP configs, lossless JSON/UUID/NFC payload cleaning, and simulating quadratic KV-cache loop costs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ScopeLock send my prompts, rules files, or MCP configs to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ScopeLock runs 100% inside browser memory and a local Web Worker. Shareable links serialize state into the URL hash fragment (#s=...), which browsers never transmit to servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not just shorten my prompt to save tokens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In multi-turn cached coding loops, trimming 150 tokens from the initial prompt saves about 0.1% ($0.3421 to $0.3416 on Claude Sonnet 5.5). Adding ~150 tokens of explicit file scope, constraints, and a two-strike circuit breaker cuts exploratory turns (10 to 4 turns) and saves about 55% ($0.3421 to $0.1535) in the modeled scenario."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which token counts are exact vs estimated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenAI encodings (cl100k_base, o200k_base, o200k_harmony) are counted locally in a Web Worker using js-tiktoken and labeled Exact. Anthropic and Google do not publish offline tokenizers, so ScopeLock shows calibrated Estimated ranges alongside one-click curl commands for official count_tokens endpoints."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-black text-white antialiased selection:bg-white/20 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
